@@ -127,8 +127,14 @@ schwächeren Standard-Zufall.
 
 ## Der fertige Plan
 
-Oben die Zusammenfassung, darunter die Blöcke in der Reihenfolge, in der du sie
-machst. Übungen blau, Burpees orange und eingerückt.
+Oben ein Zahlenstreifen mit Runden, Wiederholungen und Burpees. Darunter steht
+jede Runde als eigene Karte: oben die Übung in Blau, darunter ihr Burpee auf
+warmem Grund und eingerückt.
+
+**Ein Seitenpaar ist eine einzige Karte** mit blauem Rahmen und dem Band
+*„Beide Seiten · direkt nacheinander"* darüber. Links, Burpee, rechts, Burpee –
+alles in einem Block, damit man die beiden Seiten gar nicht erst als zwei
+getrennte Runden liest.
 
 | Knopf | Was er tut |
 |---|---|
@@ -164,14 +170,20 @@ Handy, und sie verlassen das Gerät nie.
 
 **Was auf dem Handy anders aussieht**
 
-- Die Plan-Zeilen sind zweizeilig: oben Runde und Wiederholungen, darunter der
-  Name über die ganze Breite. So bleibt auch `Einbeinige Kniebeuge rechts` auf
-  einer Zeile – bei Seitenpaaren kommt es genau darauf an.
+- Die Plan-Zeilen sind kompakt: oben klein die Runde, darunter Wiederholungen
+  und Name nebeneinander. Bei 5 Runden siehst du den ganzen Plan ohne Scrollen.
+- **Neu würfeln, PDF und Drucken stehen in einer festen Leiste am unteren
+  Rand**, 64 Pixel hoch. Sie bleibt stehen, während die Liste scrollt, und hält
+  sich bei iPhones aus der Home-Leiste heraus.
 - Alle Knöpfe, Schalter und Felder sind mindestens 44 Pixel groß, also mit dem
   Daumen zu treffen. Das **↻** ist dauerhaft sichtbar, weil es auf einem
-  Touchscreen kein Überfahren mit der Maus gibt.
+  Touchscreen kein Überfahren mit der Maus gibt. Es sitzt oben rechts über der
+  Zeile, damit dem Namen die ganze Breite bleibt.
+- `Einbeinige Kniebeuge rechts`, der längste Name der Beispielliste, bleibt bis
+  hinunter zu 390 Pixel Gerätebreite auf einer Zeile. Auf noch schmaleren
+  Geräten bricht er lieber um, als abgeschnitten zu werden.
 - Sehr lange Burpee-Namen wie `Half Burpee (ohne Liegestütz)` brechen auf
-  schmalen Geräten auf zwei Zeilen um. Übungsnamen nicht.
+  schmalen Geräten auf zwei Zeilen um.
 
 **Was gleich bleibt:** alles andere. Es ist dieselbe Datei – `Workout-Generator.html`
 läuft auf dem PC weiterhin per Doppelklick, ganz ohne die Handy-Teile.

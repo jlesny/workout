@@ -209,101 +209,210 @@ input[type=number]:focus{outline:none;border-color:var(--akzent);box-shadow:0 0 
 #speicher-warnung{margin:0 0 20px}
 
 /* ---------- Plan ---------- */
-#plan-karte{padding-bottom:12px}
-.zusammenfassung{
-  display:flex;flex-wrap:wrap;gap:6px 18px;
-  margin:0 0 18px 38px;
-  color:var(--leise);font-size:14.5px;
-}
-.zusammenfassung b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+#plan-karte{padding-bottom:16px}
 
-.bloecke{list-style:none;margin:0;padding:0}
-.block{
+/* Zahlenstreifen: drei oder vier Zellen, je nachdem ob Burpees dabei sind.
+   Sie teilen sich die Breite gleichmaessig. Die duennen Trennlinien sind
+   der Hintergrund, der durch die 1px-Luecken scheint. */
+.zusammenfassung{
   display:grid;
-  grid-template-columns:76px 72px 1fr auto;
-  align-items:center;
-  gap:0 10px;
-  padding:11px 10px 11px 12px;
+  grid-auto-flow:column;
+  grid-auto-columns:1fr;
+  gap:1px;
+  background:var(--linie);
+  border:1px solid var(--linie);
   border-radius:10px;
-  border:1px solid transparent;
+  overflow:hidden;
+  margin:0 0 14px;
 }
-.block + .block{margin-top:3px}
-.block .runde{
-  font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--leise);
-}
-.block .wdh{
-  text-align:right;
-  font-size:19px;font-weight:700;
+.zusammenfassung div{background:var(--karte);padding:6px 3px 7px;text-align:center;min-width:0}
+.zusammenfassung b{
+  display:block;
+  font-size:17px;font-weight:700;line-height:1.2;
   font-variant-numeric:tabular-nums;
-  letter-spacing:-.01em;
 }
-.block .wdh span{font-size:13px;font-weight:500;color:var(--leise);margin-left:3px}
-.block .name{font-size:16.5px;font-weight:550;padding-left:6px;overflow-wrap:anywhere}
-.block.uebung{background:var(--akzent-hell)}
-.block.uebung .wdh{color:var(--akzent)}
-.block.burpee{background:var(--burpee-bg);border-color:var(--burpee-linie)}
-.block.burpee .wdh{color:var(--burpee)}
-.block.burpee .name{color:var(--burpee)}
-.neu-wuerfeln{
-  border:none;background:transparent;color:var(--leise);
-  font-size:16px;line-height:1;padding:7px 8px;border-radius:8px;
-  opacity:.5;transition:opacity .12s,background .12s;
+/* Klein genug, dass "Wdh. Übungen" auch auf schmalen Handys in eine Zeile
+   passt. Auf sehr schmalen darf es umbrechen - die Zellen bleiben gleich hoch. */
+.zusammenfassung span{
+  display:block;margin-top:1px;
+  font-size:10px;line-height:1.25;color:var(--leise);
 }
+
+/* Eine Runde ist eine Karte: oben die Übung, darunter ihr Burpee. Der
+   Rahmen haelt zusammen, was man am Stueck macht. */
+.bloecke{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gruppe,.paar{
+  border:1px solid var(--linie);
+  border-radius:var(--rund);
+  overflow:hidden;
+}
+
+/* Uebungszeile. Der Wuerfel-Knopf liegt oben rechts ueber der Zeile statt in
+   einer eigenen Rasterspalte - sonst bliebe fuer den Namen so wenig Platz,
+   dass "Einbeinige Kniebeuge rechts" umbricht. */
+.uebung{
+  position:relative;
+  display:grid;
+  grid-template-columns:26px 1fr;
+  grid-template-rows:auto auto;
+  column-gap:10px;
+  align-items:center;
+  padding:8px 6px 9px 11px;
+}
+.uebung .nr{
+  grid-column:1;grid-row:1 / span 2;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--akzent-hell);color:var(--akzent);
+  font-size:13px;font-weight:700;line-height:26px;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.uebung .runde{
+  grid-column:2;grid-row:1;
+  font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--leise);line-height:1.5;
+}
+.uebung .unten{
+  grid-column:2;grid-row:2;
+  display:flex;align-items:baseline;gap:9px;min-width:0;
+}
+.uebung .wdh{
+  flex:none;
+  font-size:20px;font-weight:700;color:var(--akzent);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.uebung .wdh span{font-size:14px;font-weight:600;opacity:.75;margin-left:1px}
+.uebung .name{
+  min-width:0;
+  font-size:16px;font-weight:500;line-height:1.3;
+  /* Fuer normale Namen reicht eine Zeile. Ein ungewoehnlich langer Name
+     bricht lieber um, als abgeschnitten zu werden. */
+  overflow-wrap:anywhere;
+  /* Reicht ein sehr langer Name doch einmal bis unter den Würfel-Knopf, liegt
+     der Text oben: ein Tipp darauf wuerfelt dann nicht versehentlich neu. */
+  position:relative;z-index:1;
+}
+
+/* Burpee-Zeile: warmer Grund, eingerueckt bis unter den Uebungsnamen. */
+.burpee{
+  display:flex;align-items:center;gap:9px;
+  min-height:48px;
+  padding:4px 6px 4px 47px;
+  background:var(--burpee-bg);
+  border-top:1px solid var(--burpee-linie);
+  color:var(--burpee);
+}
+.burpee .wdh{
+  flex:none;
+  font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.burpee .wdh span{font-size:11px;font-weight:600;opacity:.75;margin-left:1px}
+.burpee .name{
+  flex:1 1 auto;min-width:0;
+  font-size:13.5px;line-height:1.25;overflow-wrap:anywhere;
+}
+
+/* Seitenpaar: ein einziger Block statt zweier Runden untereinander. Das Band
+   sagt, warum - die Gegenseite folgt direkt, damit nichts einseitig wird. */
+.paar{border-color:var(--akzent)}
+.paar-band{
+  padding:5px 11px;
+  background:var(--akzent-hell);color:var(--akzent);
+  font-size:11px;font-weight:650;letter-spacing:.04em;line-height:1.5;
+}
+.paar .burpee + .uebung,
+.paar .uebung + .uebung{border-top:1px solid var(--linie)}
+
+/* Wuerfel-Knopf: 44 x 44 Flaeche fuer den Finger, kleines Zeichen darin. */
+.wuerfel{
+  flex:none;
+  width:44px;height:44px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:0;border-radius:10px;background:transparent;
+  color:var(--leise);font:inherit;font-size:16px;line-height:1;
+  transition:background .12s,color .12s;
+}
+.uebung > .wuerfel{position:absolute;top:2px;right:2px}
+.burpee .wuerfel{color:var(--burpee);opacity:.8;font-size:14px}
+/* Am Kartenrand wuerde ein Rahmen aussen abgeschnitten - also nach innen. */
+.wuerfel:focus-visible{outline:2.5px solid var(--akzent);outline-offset:-3px}
 @media (hover:hover){
-  .block:hover .neu-wuerfeln{opacity:1}
-  .neu-wuerfeln:hover{background:rgba(125,135,155,.18)}
+  .wuerfel:hover{background:rgba(125,135,155,.18);color:var(--akzent)}
+  .burpee .wuerfel:hover{color:var(--burpee);opacity:1}
+}
+
+/* Am PC bleibt die Knopfzeile im Fluss - eine festgenagelte Leiste quer ueber
+   ein breites Fenster waere nur im Weg. Auf dem Handy wird daraus die feste
+   Leiste; diese Grundregel muss deshalb vor der Handy-Regel stehen, sonst
+   gewinnt sie gegen sie. */
+.plan-knoepfe{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin:20px 0 4px;padding-top:16px;
+  border-top:1px solid var(--linie);
 }
 @media (max-width:560px){
   /* Auf einem Handy zaehlt jeder Millimeter Breite: schmalere Karten und
      keine Einrueckung unter der Schrittnummer. */
-  .karte{padding:18px 16px 20px}
-  .karte-hinweis,.zusammenfassung,#leer-hinweis{margin-left:0}
-
-  /* Uebungszeilen zweizeilig: oben Runde, Wiederholungen und das
-     Wuerfel-Zeichen, darunter der Name ueber die ganze Breite. Nur so
-     bleibt "Einbeinige Kniebeuge rechts" auch auf schmalen Handys
-     einzeilig - und darauf kommt es bei Seitenpaaren an. */
-  .block{
-    grid-template-columns:auto 1fr auto;
-    grid-template-areas:"runde wdh wuerfeln" "name name name";
-    gap:0 10px;
-    padding:5px 6px 9px 12px;
+  .karte{padding:18px 14px 20px}
+  .karte-hinweis,#leer-hinweis{margin-left:0}
+  body{
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right));
   }
-  .block .runde{grid-area:runde;align-self:center}
-  .block .wdh{grid-area:wdh;text-align:left;font-size:19px;align-self:center}
-  .block .name{grid-area:name;padding-left:0;font-size:16px}
-  .block .neu-wuerfeln{grid-area:wuerfeln;justify-self:end;align-self:center}
 
-  /* Burpee-Zeilen tragen keine Rundennummer - eine Zeile genuegt. */
-  .block.burpee{
-    grid-template-columns:auto 1fr auto;
-    grid-template-areas:"wdh name wuerfeln";
-    padding:5px 6px 5px 20px;
-  }
-  .block.burpee .runde{display:none}
-  .block.burpee .name{font-size:15px}
+  /* Jeder gesparte Millimeter geht an den Übungsnamen. Er soll in eine Zeile
+     passen und dabei vor dem Würfel-Knopf enden - sonst liegt sein Ende unter
+     dessen Tippflaeche und ein Fingertipp daneben wuerfelt neu.
+     Geprueft mit "Einbeinige Kniebeuge rechts", dem laengsten Beispielnamen. */
+  .uebung{padding:8px 4px 9px 9px;column-gap:8px}
+  .uebung .nr{width:24px;height:24px;line-height:24px}
+  .uebung .unten{gap:7px}
+  .uebung .wdh{font-size:19px}
+  .uebung .wdh span{margin-left:0}
+  .uebung .name{font-size:15.5px}
+  .uebung > .wuerfel{right:0}
+  .burpee{padding-left:41px;padding-right:4px}
 
   header{padding:22px 0 20px}
-  .plan-knoepfe{flex-direction:column;align-items:stretch}
-  .knopf.haupt{width:100%}
+  .wuerfel-zeile .knopf.haupt{width:100%}
+
+  /* Die Knopfleiste bleibt unten stehen, auch wenn die Liste scrollt - so
+     ist "Neu würfeln" immer mit einem Daumen erreichbar. 44 px Knopf plus
+     je 10 px Luft ergeben die 64 px Leiste; darunter kommt bei iPhones
+     noch der Platz fuer die Home-Leiste. */
+  .plan-knoepfe{
+    position:fixed;left:0;right:0;bottom:0;z-index:5;
+    margin:0;gap:8px;flex-wrap:nowrap;
+    /* Einzeln geschrieben: in der Kurzform verwirft der Browser die ganze
+       Angabe, sobald eine der env()-Klammern ihm nicht passt. */
+    /* 9 + 44 + 10 + 1 Rahmen = 64 px hohe Leiste. */
+    padding-top:9px;
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right));
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    background:var(--karte);
+    border-top:1px solid var(--linie);
+    box-shadow:0 -4px 16px rgba(16,20,30,.06);
+  }
+  .plan-knoepfe .knopf{
+    flex:1 1 0;min-width:0;min-height:44px;
+    padding:10px 6px;font-size:14px;
+  }
+  .plan-knoepfe .knopf.haupt{font-size:14px;font-weight:650}
+  /* In der schmalen Leiste ist fuer "herunterladen" kein Platz. */
+  .plan-knoepfe .lang{display:none}
+
+  /* Platz fuer die feste Leiste, damit die letzte Zeile nicht darunter liegt. */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 
-/* Geraete ohne Maus: Flaechen gross genug fuer den Finger - und das
-   Wuerfel-Zeichen dauerhaft sichtbar, weil es kein Hover gibt. */
+/* Geraete ohne Maus: Flaechen gross genug fuer den Finger. Der Wuerfel-Knopf
+   misst ohnehin schon 44 x 44 - hier zaehlt der Rest. */
 @media (hover:none){
-  .neu-wuerfeln{opacity:1;min-width:44px;min-height:44px}
   .knopf{min-height:44px}
   .knopf.leise{min-height:44px;padding:7px 12px}
   /* Die Beschriftung schaltet mit - also muss sie selbst gross genug sein. */
   .schalter{min-height:44px}
   input[type=number]{padding-top:11px;padding-bottom:11px}
-}
-
-.plan-knoepfe{
-  display:flex;flex-wrap:wrap;gap:10px;
-  margin:22px 0 10px;padding-top:18px;
-  border-top:1px solid var(--linie);
 }
 
 #leer-hinweis{color:var(--leise);font-size:15px;margin:0 0 6px 38px}
@@ -313,16 +422,27 @@ footer{color:var(--leise);font-size:13px;text-align:center;padding:10px 0 0}
 /* ---------- Druck ---------- */
 @media print{
   body{background:#fff;color:#000;padding:0;font-size:12pt}
-  header,footer,#schritt1,#schritt2,.plan-knoepfe,.neu-wuerfeln,#speicher-warnung,#plan-meldung{display:none!important}
+  header,footer,#schritt1,#schritt2,.plan-knoepfe,.wuerfel,#speicher-warnung,#plan-meldung{display:none!important}
   .karte{border:none;box-shadow:none;padding:0;margin:0}
   .nummer{display:none}
   .karte-kopf{margin-bottom:10px}
   h2{font-size:20pt}
-  .zusammenfassung{margin-left:0;color:#444}
-  .block{border:1px solid #ddd!important;background:#fff!important;page-break-inside:avoid;padding:8px 10px}
-  .block .wdh,.block .name{color:#000!important}
-  .block.burpee{background:#f6f6f6!important}
-  .block.burpee .name,.block.burpee .wdh{color:#333!important}
+  .zusammenfassung{background:#fff;border-color:#bbb}
+  .zusammenfassung div{background:#fff}
+  .zusammenfassung b{color:#000}
+  .zusammenfassung span{color:#444}
+  /* Eine Runde - und ein Seitenpaar erst recht - nie ueber zwei Blaetter. */
+  .gruppe,.paar{
+    border:1px solid #bbb!important;background:#fff!important;
+    page-break-inside:avoid;break-inside:avoid;
+  }
+  .paar-band{background:#eee!important;color:#000!important}
+  .uebung .nr{background:#eee!important;color:#000!important}
+  .uebung .runde,.uebung .wdh,.uebung .name{color:#000!important}
+  .burpee{
+    background:#f6f6f6!important;border-top-color:#ddd!important;
+    color:#333!important;min-height:0;padding:5px 10px 5px 47px;
+  }
 }
 </style>
 </head>
@@ -417,8 +537,8 @@ footer{color:var(--leise);font-size:13px;text-align:center;padding:10px 0 0}
   <ol class="bloecke" id="bloecke"></ol>
   <div id="plan-meldung"></div>
   <div class="plan-knoepfe" id="plan-knoepfe" hidden>
-    <button class="knopf" id="neu-wuerfeln">Neu würfeln</button>
-    <button class="knopf" id="pdf">PDF herunterladen</button>
+    <button class="knopf haupt" id="neu-wuerfeln">Neu würfeln</button>
+    <button class="knopf" id="pdf">PDF<span class="lang"> herunterladen</span></button>
     <button class="knopf" id="drucken">Drucken</button>
   </div>
 </section>
@@ -1223,6 +1343,90 @@ function zusammenfassungTexte(plan) {
   return texte;
 }
 
+/* Im Zahlenstreifen ist wenig Platz. Die langen Texte bleiben dort, wo Platz
+   ist - im PDF. */
+const KURZ_LABEL = {
+  "Wiederholungen Übungen": "Wdh. Übungen",
+  "Wiederholungen gesamt": "Wdh. gesamt"
+};
+
+/**
+ * Fasst die Bloecke zu Gruppen zusammen: eine Übung mit ihrem Burpee.
+ * Zwei Übungen mit derselben Paar-Kennung kommen in dieselbe Gruppe - so
+ * steht ein Seitenpaar als ein Block da und nicht als zwei lose Runden.
+ * Liefert [{ paar, zeilen: [{ block, index }] }].
+ */
+function gruppenBauen(bloecke) {
+  const gruppen = [];
+  bloecke.forEach((block, index) => {
+    const letzte = gruppen[gruppen.length - 1];
+    if (block.typ !== "uebung") {
+      // Ein Burpee gehoert zur Übung davor. Ganz am Anfang kann keiner
+      // stehen - falls doch, bekommt er eine eigene Gruppe.
+      if (letzte) letzte.zeilen.push({ block: block, index: index });
+      else gruppen.push({ paar: null, zeilen: [{ block: block, index: index }] });
+      return;
+    }
+    // "paar" muss gesetzt sein: zwei Einzeluebungen haben beide null und
+    // gehoeren trotzdem nicht zusammen.
+    if (letzte && block.paar && letzte.paar === block.paar) {
+      letzte.zeilen.push({ block: block, index: index });
+    } else {
+      gruppen.push({ paar: block.paar, zeilen: [{ block: block, index: index }] });
+    }
+  });
+  return gruppen;
+}
+
+/** Eine Zeile des Plans - Übung oder Burpee. */
+function zeileBauen(block, index) {
+  const istUebung = block.typ === "uebung";
+  const zeile = document.createElement("div");
+  zeile.className = istUebung ? "uebung" : "burpee";
+
+  const wdh = document.createElement("span");
+  wdh.className = "wdh";
+  const mal = document.createElement("span");
+  mal.textContent = "×";
+  wdh.append(String(block.wdh), mal);
+
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = block.name;
+
+  const knopf = document.createElement("button");
+  knopf.className = "wuerfel";
+  knopf.type = "button";
+  knopf.textContent = "↻";
+  knopf.title = (istUebung
+    ? (block.paar ? "Dieses Seitenpaar" : "Diese Übung")
+    : "Diese Burpee-Variante") + " neu würfeln";
+  knopf.setAttribute("aria-label", knopf.title);
+  knopf.addEventListener("click", () => {
+    if (blockNeuWuerfeln(index)) { speichern(); planZeigen(); }
+  });
+
+  if (!istUebung) {
+    zeile.append(wdh, name, knopf);
+    return zeile;
+  }
+
+  const nr = document.createElement("span");
+  nr.className = "nr";
+  nr.textContent = block.runde;
+
+  const runde = document.createElement("span");
+  runde.className = "runde";
+  runde.textContent = "Runde " + block.runde;
+
+  const unten = document.createElement("span");
+  unten.className = "unten";
+  unten.append(wdh, name);
+
+  zeile.append(nr, runde, unten, knopf);
+  return zeile;
+}
+
 function planZeigen() {
   const plan = zustand.plan;
   const liste = $("#bloecke");
@@ -1243,44 +1447,29 @@ function planZeigen() {
   $("#plan-knoepfe").hidden = false;
 
   for (const [zahl, text] of zusammenfassungTexte(plan)) {
-    const span = document.createElement("span");
+    const zelle = document.createElement("div");
     const b = document.createElement("b");
     b.textContent = zahl;
-    span.append(b, " " + text);
-    fassung.appendChild(span);
+    const beschriftung = document.createElement("span");
+    beschriftung.textContent = KURZ_LABEL[text] || text;
+    zelle.append(b, beschriftung);
+    fassung.appendChild(zelle);
   }
 
-  plan.bloecke.forEach((block, i) => {
+  for (const gruppe of gruppenBauen(plan.bloecke)) {
     const li = document.createElement("li");
-    li.className = "block " + block.typ;
+    const istPaar = gruppe.zeilen.filter((z) => z.block.typ === "uebung").length > 1;
+    li.className = istPaar ? "paar" : "gruppe";
 
-    const runde = document.createElement("span");
-    runde.className = "runde";
-    if (block.typ === "uebung") runde.textContent = "Runde " + block.runde;
-
-    const wdh = document.createElement("span");
-    wdh.className = "wdh";
-    const mal = document.createElement("span");
-    mal.textContent = "×";
-    wdh.append(String(block.wdh), mal);
-
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = block.name;
-
-    const knopf = document.createElement("button");
-    knopf.className = "neu-wuerfeln";
-    knopf.type = "button";
-    knopf.textContent = "↻";
-    knopf.title = (block.typ === "uebung" ? "Diese Übung" : "Diese Burpee-Variante") + " neu würfeln";
-    knopf.setAttribute("aria-label", knopf.title);
-    knopf.addEventListener("click", () => {
-      if (blockNeuWuerfeln(i)) { speichern(); planZeigen(); }
-    });
-
-    li.append(runde, wdh, name, knopf);
+    if (istPaar) {
+      const band = document.createElement("div");
+      band.className = "paar-band";
+      band.textContent = "Beide Seiten · direkt nacheinander";
+      li.appendChild(band);
+    }
+    for (const z of gruppe.zeilen) li.appendChild(zeileBauen(z.block, z.index));
     liste.appendChild(li);
-  });
+  }
 
   meldungZeigen("#plan-meldung", planHinweise(plan));
 }

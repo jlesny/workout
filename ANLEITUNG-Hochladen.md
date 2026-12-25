@@ -75,8 +75,8 @@ entgegennehmen könnte.
 
 Wenn an der App etwas geändert wird, sind es zwei Dinge:
 
-1. In `sw.js` ganz oben `const VERSION = "1";` auf `"2"` erhöhen
-   (beim nächsten Mal `"3"` und so weiter)
+1. In `sw.js` ganz oben die `VERSION` um eins erhöhen – dort steht gerade
+   `const VERSION = "2";`, beim nächsten Mal also `"3"`
 2. Die geänderten Dateien hochladen
 
 **Schritt 1 ist der wichtige.** Ohne ihn hält das Handy hartnäckig an der alten

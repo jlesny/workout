@@ -2,7 +2,7 @@
    Nach einer Aenderung an der App die VERSION erhoehen - sonst halten die
    Handys die alte Fassung fest. */
 
-const VERSION = "1";
+const VERSION = "2";
 const SPEICHER = "workout-" + VERSION;
 
 const DATEIEN = [
